@@ -1,17 +1,17 @@
 # Vybe
 
-Vybe is een socialmediaplatform gebouwd met PHP en MySQL, geïnspireerd door Instagram. Gebruikers kunnen foto's delen, stories plaatsen, andere gebruikers volgen, berichten versturen en reageren op content. Het verschil tussen Vybe en Instagram, is dat Instagram je data gebruikt om advertenties te verkopen en om hun algoritmes te gebruiken. Vybe is voor natuurlijke connecties. Vybe is een Europees en veilig alternatief voor de grote Amerikaanse tech-bedrijven. 
+Vybe is a social media platform built with PHP and MySQL, inspired by Instagram. Users can share photos, post stories, follow other users, send messages, and interact with content. The difference between Vybe and Instagram is that Instagram uses your data to sell advertisements and power their algorithms. Vybe is built for natural connections. Vybe is a European and secure alternative to the big (and evil) American tech companies.
 
 ## Features
 
-- Gebruikersaccounts
-- Foto-posts
-- Stories (24 uur)
-- Likes en reacties
-- Privéberichten
-- Notificaties
-- Openbare en privéaccounts
-- Adminpaneel
+- User accounts
+- Photo posts
+- Stories (24 hours)
+- Likes and comments
+- Private messages
+- Notifications
+- Public and private accounts
+- Admin panel
 
 ## Tech Stack
 
@@ -19,22 +19,24 @@ Vybe is een socialmediaplatform gebouwd met PHP en MySQL, geïnspireerd door Ins
 - MySQL
 - JavaScript
 - HTML/CSS
-- (Apache)
+- Apache (optional)
 
-## Projectstructuur
+## Project Structure
 
-```py
+```
+
 public/      # Frontend
 backend/     # Backend logic
 sql/         # Database
-```
 
-## Installatie
+````
 
-1. Clone de repository
-2. Maak een MySQL-database aan
-3. Importeer `sql/schema.sql`
-4. Maak een `.env` bestand aan
+## Installation
+
+1. Clone the repository
+2. Create a MySQL database
+3. Import `sql/schema.sql`
+4. Create a `.env` file
 
 ```env
 DB_HOST=localhost
@@ -44,23 +46,24 @@ DB_PASS=password
 
 ADMIN_SECRET=your-secret
 UPLOAD_MAX_SIZE=5242880
-```
-Aanbeveling: houd ```UPLOAD_MAX_SIZE=524288```, dit is het aanbevolen maximum
+````
 
-5. Start Apache en MySQL
-6. Open de website in je browser
+Recommendation: keep `UPLOAD_MAX_SIZE=524288`, as this is the recommended maximum.
+
+5. Start Apache and MySQL
+6. Open the website in your browser
 
 ## Team
 
-| Naam |
-|--------|
-| Asser | 
-| Jack | 
-| Pepijn | 
-| Menno |
-| Elika |
-| Milan |
+| Name   |
+| ------ |
+| Asser  |
+| Jack   |
+| Pepijn |
+| Menno  |
+| Elika  |
+| Milan  |
 
-## Licentie
+## License
 
-Educatief project.
+Educational project.
