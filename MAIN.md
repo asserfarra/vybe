@@ -1,12 +1,6 @@
-## Hier staat de indeling voor het project 
+## Team organisation
 
-We maakten elke les zo veel mogelijk gebruik van de poster,
-maar omdat wij er ook thuis aan werkten hebben we gebruik gemaakt van
-een markdown bestand waarin we bijhouden wat er gedaan is. 
-
-Aan het begin van het project stonden er twee checkboxen ([ ]) voor elke bestand bij iedereen,
-dit was omdat we een systeem hadden waarin we in de ene checkbox aangaven of het al klaar is
-en in de andere checkbox werd aangegeven waar we nu bezig mee waren.
+In this file, the organisation of teamwork is documented. All members of the team contributed equally (to their best efforts).
 
 ### Asser
 - [x] backend/controllers/AdminController.php 
