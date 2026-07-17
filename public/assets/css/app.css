@@ -1,0 +1,32 @@
+/* ASSER */
+
+/* ===================================
+   app.css  —  Vybe gedeelde app-layout
+   Importeer NAAST style.css op elke
+   ingelogde pagina.
+   =================================== */
+
+/* ── Layout ─────────────────────────────────── */
+.app-layout { 
+    display: block;
+    /* dock = 20px left offset + 96px breed + 24px ruimte = 140px */
+    padding-left: 140px;
+    min-height: 100vh;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ── Responsive ──────────────────────────────── */
+/* Dock blijft altijd links, ook op mobiel */
+@media (max-width: 768px) {
+    .app-layout { 
+        padding-left: 120px;
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-layout {
+        padding-left: 110px;
+    }
+}

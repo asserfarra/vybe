@@ -1,0 +1,157 @@
+/* ASSER */
+
+/* COOKIE BANNER STYLESHEET: DIT DOET JACK 
+alle visuele stijlen voor de cookie consent banner */
+
+/* hoofdcontainer van de banner: vast onderaan het scherm */
+#cookieBanner {
+  display: none;
+  position: fixed; /* blijft onderaan het scherm ook als je scrolt */
+  bottom: 1.5rem; /* wat ruimte van de onderkant van het scherm */
+  left: 50%; /* gecentreerd horizontaal op het scherm */
+  transform: translateX(-50%); /* zorgt ervoor dat het element echt gecentreerd is */
+  width: min(560px, calc(100vw - 2rem)); /* max 560px breed maar niet breder dan het scherm minus 2rem */
+  background: #0a0a0a; /* zeer donker grijsblack achtergrond voor de nachtmodus look */
+  border: 1px solid #262626; /* subtiele grijze rand eromheen */
+  border-radius: 16px; /* afgeronde hoeken voor een modern design */
+  padding: 1.5rem; /* interne ruimte voor de inhoud */
+  z-index: 9999; /* zorgt ervoor dat het bovenop alles ligt, ook modale vensters */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6); /* diepe schaduw zodat het van het scherm afspringt */
+  font-family: 'Archivo', sans-serif; /* schrijftype uit de vybe huisstijl */
+  animation: bannerSlideUp 0.4s cubic-bezier(0.4,0,0.2,1) forwards; /* schuift soepel in via de keyframe animatie */
+}
+
+/* animatie die de banner van beneden naar boven schuift met vervagen */
+@keyframes bannerSlideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); } /* begint onzichtbaar en laag */
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); } /* eindigt zichtbaar en op plaats */
+}
+
+/* bovenste sectie met het icoontje en de tekst */
+#cookieBanner .cb-top {
+  display: flex; /* plaats items naast elkaar */
+  align-items: flex-start; /* alles lijnt uit aan de bovenkant */
+  gap: 1rem; /* ruimte tussen het icoontje en de tekst */
+  margin-bottom: 1.25rem; /* ruimte hieronder naar de volgende sectie */
+}
+
+/* het emoji cookieicoontje links */
+#cookieBanner .cb-icon {
+  font-size: 1.75rem; /* groot genoeg om op te vallen */
+  flex-shrink: 0; /* zorgt ervoor dat het icoontje niet smaller wordt als er veel tekst is */
+  line-height: 1; /* zorgt dat het icoontje op één lijn blijft staan */
+}
+
+/* de titel vybee gebruikt cookies */
+#cookieBanner .cb-title {
+  font-family: 'Syne', sans-serif; /* dikke display schriftsoort uit het vybe thema */
+  font-weight: 800; /* extra vet zodat het opvalt */
+  font-size: 1.0625rem; /* iets groter dan normale tekst */
+  color: #ffffff; /* wit zodat het contrast mooi is */
+  margin-bottom: 0.375rem; /* kleine ruimte tussen titel en beschrijving */
+}
+
+/* beschrijvingstekst onder de titel */
+#cookieBanner .cb-text {
+  font-size: 0.875rem; /* iets kleiner dan normale tekst zodat het secondair voelt */
+  color: #a3a3a3; /* lichtgrijze kleur zodat het minder opvallend is */
+  line-height: 1.6; /* ruime regelafstand voor goed leesbaarheid */
+}
+
+/* link naar het cookiebeleid */
+#cookieBanner .cb-text a {
+  color: #0095f6; /* instagram blauw, dezelfde kleur als onze primaire knoppen */
+  text-decoration: none; /* geen onderstreping, modern design */
+}
+
+/* container met de toggle schakelaars voor individuele cookies */
+#cookieBanner .cb-toggles {
+  display: flex; /* items verticaal stapelen */
+  flex-direction: column; /* ja echt verticaal */
+  gap: 0.625rem; /* ruimte tussen elke toggle rij */
+  margin-bottom: 1.25rem; /* ruimte naar de knoppen eronder */
+  padding: 1rem; /* interne ruimte */
+  background: #141414; /* iets lichter donkergrijs dan de banner zelf */
+  border-radius: 10px; /* subtiel afgeronde hoeken */
+  display: none; /* standaard verborgen, wordt getoond via javascript */
+}
+
+/* togglepaneel verschijnt als dit element de open klasse krijgt */
+#cookieBanner .cb-toggles.open { display: flex; }
+
+/* individuele rij met label en toggle switch */
+#cookieBanner .cb-toggle-row {
+  display: flex; /* items naast elkaar */
+  align-items: center; /* verticaal gecentreerd */
+  justify-content: space-between; /* label links, switch rechts */
+}
+
+/* labeltekst van de toggle */
+#cookieBanner .cb-toggle-label { font-size: 0.8125rem; font-weight: 600; color: #ffffff; }
+
+/* subtekst onder het label */
+#cookieBanner .cb-toggle-sub { font-size: 0.75rem; color: #737373; } /* donkerder grijs zodat het secundair lijkt */
+
+/* container voor de kleine toggle switch */
+#cookieBanner .cb-mini-toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+
+/* verborgen html checkbox die de toggle controleert */
+#cookieBanner .cb-mini-toggle input { display: none; }
+
+/* achtergrond track van de toggle switch */
+#cookieBanner .cb-mini-track { position: absolute; inset: 0; border-radius: 9999px; background: #262626; transition: background 0.15s; cursor: pointer; }
+
+/* track word blauw als de checkbox aangevinkt is */
+#cookieBanner .cb-mini-toggle input:checked + .cb-mini-track { background: #0095f6; }
+
+/* disabled state voor noodzakelijke cookies, iets transparanter */
+#cookieBanner .cb-mini-toggle input:disabled + .cb-mini-track { background: #0095f6; opacity: 0.5; cursor: default; }
+
+/* witte ronde knop die over de track schuift */
+#cookieBanner .cb-mini-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: transform 0.15s; pointer-events: none; }
+
+/* knop schuift naar rechts als de checkbox aangevinkt is */
+#cookieBanner .cb-mini-toggle input:checked ~ .cb-mini-thumb { transform: translateX(16px); }
+
+/* container voor de drie actieknoppen */
+#cookieBanner .cb-actions {
+  display: flex; /* plaats knoppen naast elkaar */
+  gap: 0.625rem; /* ruimte tussen knoppen */
+  flex-wrap: wrap; /* knoppen kunnen naar volgende lijn gaan op kleinere schermen */
+}
+
+/* basis stijlen voor alle knoppen */
+#cookieBanner .cb-btn {
+  padding: 0.75rem 1.25rem; /* interne ruimte in de knop */
+  border-radius: 10px; /* afgeronde hoeken */
+  font-family: 'Archivo', sans-serif; /* consistent met het vybe thema */
+  font-weight: 700; /* vet zodat het opvalt */
+  font-size: 0.875rem; /* standaard knopgrootte */
+  cursor: pointer; /* cursor verandert in hand */
+  transition: all 0.15s; /* snelle hover animatie */
+  flex: 1; /* alle knoppen gelijke breedte */
+  text-align: center; /* tekst gecentreerd in knop */
+  border: none; /* geen border tenzij anders gespecificeerd */
+  min-width: 100px; /* minimum breedte zodat knoppen niet te smal zijn */
+}
+
+/* primaire knop alles accepteren in blauw */
+#cookieBanner .cb-btn-all { background: #0095f6; color: white; }
+#cookieBanner .cb-btn-all:hover { background: #1877f2; } /* iets donkerder blauw bij hover */
+
+/* secundaire knop alleen noodzakelijk in grijs */
+#cookieBanner .cb-btn-necessary { background: #141414; color: #a3a3a3; border: 1px solid #262626; }
+#cookieBanner .cb-btn-necessary:hover { color: #ffffff; background: #1a1a1a; } /* wit text bij hover */
+
+/* tertiary knop aanpassen transparant */
+#cookieBanner .cb-btn-custom { background: transparent; color: #a3a3a3; border: 1px solid #262626; }
+#cookieBanner .cb-btn-custom:hover { color: #ffffff; border-color: #404040; } /* rand word lichter bij hover */
+
+/* responsive stijlen voor mobiele telefoons */
+@media (max-width: 480px) {
+  #cookieBanner { bottom: 0; left: 0; right: 0; width: 100%; border-radius: 16px 16px 0 0; transform: none; } /* banner breidt zich uit naar volledige breedte onderaan */
+  @keyframes bannerSlideUp {
+      from { opacity: 0; transform: translateY(20px); } /* iets simpelere animatie voor mobiel */
+      to   { opacity: 1; transform: translateY(0); }
+  }
+}

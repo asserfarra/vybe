@@ -1,0 +1,142 @@
+/* ASSER */
+
+.more-main { padding: 2rem; max-width: 680px; }
+
+.more-header { margin-bottom: 2rem; animation: fadeInUp 0.5s cubic-bezier(0.4,0,0.2,1) backwards; }
+.more-header h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+
+/* Profile card */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    text-decoration: none;
+    color: inherit;
+    animation: fadeInUp 0.5s cubic-bezier(0.4,0,0.2,1) 0.05s backwards;
+}
+
+.profile-card:hover { background: var(--bg-tertiary); }
+
+.profile-card-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#6366f1,#ec4899);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.profile-card-info { flex: 1; }
+.profile-card-info .name { font-weight: 700; font-size: 1rem; }
+.profile-card-info .handle { font-size: 0.875rem; color: var(--text-tertiary); }
+
+.profile-card-arrow { color: var(--text-tertiary); }
+
+/* Section */
+.menu-section { margin-bottom: 1.5rem; animation: fadeInUp 0.5s cubic-bezier(0.4,0,0.2,1) backwards; }
+
+.section-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.menu-group {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid var(--border-secondary);
+}
+
+.menu-row:last-child { border-bottom: none; }
+.menu-row:hover { background: var(--bg-hover); }
+
+.menu-row.danger { color: #ef4444; }
+.menu-row.danger .menu-icon { color: #ef4444; }
+
+.menu-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.menu-icon.accent { background: rgba(0,149,246,0.12); color: #0095f6; }
+.menu-icon.purple { background: rgba(168,85,247,0.12); color: #a855f7; }
+.menu-icon.green { background: rgba(16,185,129,0.12); color: #10b981; }
+.menu-icon.orange { background: rgba(245,158,11,0.12); color: #f59e0b; }
+.menu-icon.red { background: rgba(239,68,68,0.12); color: #ef4444; }
+.menu-icon.pink { background: rgba(236,72,153,0.12); color: #ec4899; }
+.menu-icon.admin { background: rgba(99,102,241,0.15); color: #6366f1; }
+
+.menu-row-body { flex: 1; }
+.menu-row-body .label { font-weight: 600; font-size: 0.9375rem; }
+.menu-row-body .sub { font-size: 0.8125rem; color: var(--text-tertiary); margin-top: 0.125rem; }
+
+.menu-arrow { color: var(--text-tertiary); }
+
+.badge {
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: var(--accent-primary);
+    color: white;
+}
+
+.badge.new { background: #22c55e; }
+.badge.admin { background: #6366f1; }
+
+.version-info {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+}
+
+.version-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+@keyframes fadeInUp { from { opacity:0;transform:translateY(20px); } to { opacity:1;transform:translateY(0); } }
+
+@media (max-width: 768px) {
+    .more-main { padding: 1.5rem 1rem 5rem; }
+}

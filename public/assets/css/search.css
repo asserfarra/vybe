@@ -1,0 +1,166 @@
+/* JACK */
+
+.search-main { padding: 2rem 2rem; max-width: 900px; }
+
+.search-hero {
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.5s cubic-bezier(0.4,0,0.2,1) backwards;
+}
+
+.search-hero h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.search-input-big {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input-big:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0,149,246,0.1);
+}
+
+.search-input-big svg { color: var(--text-tertiary); flex-shrink: 0; }
+
+.search-input-big input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    color: var(--text-primary);
+}
+
+.search-input-big input::placeholder { color: var(--text-tertiary); }
+
+.search-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+}
+
+.filter-chip.active, .filter-chip:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+}
+
+.section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+}
+
+/* Zoekresultaten Styling */
+.search-section {
+    margin-bottom: 2rem;
+}
+.search-user-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+    text-decoration: none;
+    color: inherit;
+}
+.search-user-row:hover {
+    background: var(--bg-hover);
+}
+.user-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.user-username {
+    font-weight: 700;
+    font-size: 0.9375rem;
+}
+.user-fullname {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+}
+.follow-btn {
+    padding: 0.5rem 1.125rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+    font-family: inherit;
+    border: none;
+}
+.follow-btn.follow {
+    background: var(--accent-primary);
+    color: white;
+}
+.follow-btn.follow:hover {
+    background: var(--accent-hover);
+}
+.follow-btn.following {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+}
+
+/* Post grid styling */
+.search-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 0.5rem;
+}
+.search-post-thumb {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    position: relative;
+}
+.search-post-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+.search-post-thumb:hover img {
+    transform: scale(1.04);
+}
+
+@keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width: 768px) {
+    .search-main { padding: 1.5rem 1rem 5rem; }
+    .search-posts-grid { grid-template-columns: repeat(3, 1fr); }
+}

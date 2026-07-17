@@ -1,0 +1,74 @@
+/* ASSER */
+
+/* navigatie override voor de landing page */
+.nav--landing {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    margin: var(--spacing-md) auto;
+    max-width: 1400px;
+    width: calc(100% - var(--spacing-xl));
+}
+
+/* hero sectie layout */
+.hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 200px);
+}
+
+/* grid afbeeldingen in hero */
+.grid-item {
+    position: relative;
+}
+
+.grid-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-base);
+}
+
+.grid-item:hover img {
+    transform: scale(1.04);
+}
+
+/* features sectie */
+.features {
+    max-width: 1200px;
+    margin: 0 auto var(--spacing-2xl);
+}
+
+/* footer links */
+.footer-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.footer-links a {
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--text-primary);
+}
+
+/* responsive aanpassingen */
+@media (max-width: 1024px) {
+    .nav--landing {
+        width: calc(100% - var(--spacing-md));
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-links {
+        gap: var(--spacing-sm);
+    }
+}

@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Redirect /index.php to /
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} ^[A-Z]+ /index\.php[\s?]
+RewriteRule ^ / [R=301,L]
+
+# Redirect /pages/xxx.php to /pages/xxx (GET only, to not break POST form submissions)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} ^[A-Z]+ /pages/([^.\s]+)\.php[\s?]
+RewriteRule ^ /pages/%1 [R=301,L]
+
+# Internally serve .php files for extensionless requests
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L,QSA]
