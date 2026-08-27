@@ -13,6 +13,9 @@
     justify-content: center;
     padding: var(--spacing-lg);
     position: relative;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(139, 124, 255, 0.13), transparent 22rem),
+        radial-gradient(circle at 82% 78%, rgba(255, 120, 183, 0.1), transparent 24rem);
 }
 
 /* Background grain effect */
@@ -52,10 +55,11 @@
 .auth-box {
     width: 100%;
     max-width: 400px;
-    background: var(--bg-secondary);
+    background: linear-gradient(145deg, rgba(25, 30, 53, 0.9), rgba(13, 17, 32, 0.82));
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
+    padding: 2.5rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
     position: relative;
     z-index: 2;
     animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -124,7 +128,8 @@
 
 .form-group input:focus {
     border-color: var(--accent-primary);
-    background: var(--bg-primary);
+    background: rgba(139, 124, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(139, 124, 255, 0.1);
 }
 
 .form-group input::placeholder {
@@ -152,8 +157,8 @@
 .btn-auth-primary {
     width: 100%;
     padding: 0.875rem;
-    background: var(--text-primary);
-    color: var(--bg-primary);
+    background: var(--gradient-1);
+    color: #fff;
     border: none;
     border-radius: var(--radius-sm);
     font-weight: 700;
@@ -165,7 +170,7 @@
 
 .btn-auth-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 24px rgba(139, 124, 255, 0.26);
 }
 
 .btn-auth-primary:active {

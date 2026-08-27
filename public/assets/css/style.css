@@ -5,23 +5,23 @@
 /* dark mode*/
    :root {
     /* colors */
-    --bg-primary: #000000;
-    --bg-secondary: #0a0a0a;
-    --bg-tertiary: #141414;
-    --bg-hover: #1a1a1a;
+    --bg-primary: #080b16;
+    --bg-secondary: rgba(17, 22, 39, 0.78);
+    --bg-tertiary: rgba(255, 255, 255, 0.06);
+    --bg-hover: rgba(255, 255, 255, 0.1);
     
     --text-primary: #ffffff;
-    --text-secondary: #a3a3a3;
-    --text-tertiary: #737373;
+    --text-secondary: #aeb6cc;
+    --text-tertiary: #707a95;
     
-    --border-primary: #262626;
-    --border-secondary: #1a1a1a;
+    --border-primary: rgba(178, 191, 232, 0.16);
+    --border-secondary: rgba(178, 191, 232, 0.09);
     
-    --accent-primary: #0095f6;
-    --accent-hover: #1877f2;
+    --accent-primary: #8b7cff;
+    --accent-hover: #a99eff;
     
-    --gradient-1: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
-    --gradient-2: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+    --gradient-1: linear-gradient(135deg, #8b7cff 0%, #ff78b7 100%);
+    --gradient-2: linear-gradient(135deg, #5ee7df 0%, #8b7cff 100%);
     
     /* typography */
     --font-display: 'Syne', sans-serif;
@@ -36,9 +36,9 @@
     --spacing-2xl: 4rem;
     
     /* Border Radius */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
     --radius-full: 9999px;
     
     /* Transitions */
@@ -68,6 +68,10 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(139, 124, 255, 0.16), transparent 30rem),
+        radial-gradient(circle at 90% 88%, rgba(255, 120, 183, 0.1), transparent 28rem);
+    background-attachment: fixed;
 }
 
 a {
@@ -293,13 +297,15 @@ button {
 }
 
 .btn-primary {
-    background: var(--accent-primary);
+    background: var(--gradient-1);
     color: white;
+    box-shadow: 0 10px 24px rgba(139, 124, 255, 0.22);
 }
 
 .btn-primary:hover {
-    background: var(--accent-hover);
+    filter: brightness(1.08);
     transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(139, 124, 255, 0.32);
 }
 
 .btn-secondary {
@@ -310,6 +316,7 @@ button {
 
 .btn-secondary:hover {
     background: var(--bg-hover);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 .btn-hero {
@@ -359,7 +366,8 @@ button {
 .feature-card:hover {
     background: var(--bg-tertiary);
     transform: translateY(-4px);
-    border-color: var(--border-secondary);
+    border-color: rgba(139, 124, 255, 0.42);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
 }
 
 .feature-icon {
@@ -590,6 +598,34 @@ html.light .btn-hero {
 
 html.light .btn-hero:hover {
     box-shadow: 0 10px 30px rgba(26,26,46,0.2);
+}
+
+/* Shared visual polish */
+.landing-container {
+    background:
+        radial-gradient(circle at 72% 28%, rgba(139, 124, 255, 0.14), transparent 25rem),
+        radial-gradient(circle at 22% 75%, rgba(255, 120, 183, 0.08), transparent 22rem);
+}
+
+.hero-badge {
+    background: rgba(139, 124, 255, 0.1);
+    border-color: rgba(139, 124, 255, 0.25);
+}
+
+.grid-item {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+}
+
+input,
+textarea,
+select {
+    color-scheme: dark;
+}
+
+html.light input,
+html.light textarea,
+html.light select {
+    color-scheme: light;
 }
 
 /* Smooth theme transition — active only while switching */

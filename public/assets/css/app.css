@@ -12,8 +12,18 @@
     /* dock = 20px left offset + 96px breed + 24px ruimte = 140px */
     padding-left: 140px;
     min-height: 100vh;
-    max-width: 1280px;
+    max-width: 1380px;
     margin: 0 auto;
+    position: relative;
+}
+
+.app-layout::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(139, 124, 255, 0.035), transparent 28%);
+    z-index: -1;
 }
 
 /* ── Responsive ──────────────────────────────── */

@@ -8,9 +8,9 @@
 }
 
 .main-feed {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem 4rem;
   width: 100%;
 }
 
@@ -21,12 +21,19 @@
   padding: 1rem 0 1.5rem;
   overflow-x: auto;
   scrollbar-width: none;
-  border-bottom: 1px solid var(--border-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: rgba(17, 22, 39, 0.48);
+  padding: 1rem 1.25rem 1.25rem;
   margin-bottom: 1.5rem;
 }
 
 .stories-bar::-webkit-scrollbar {
   display: none;
+}
+
+html.light .stories-bar {
+  background: rgba(255, 255, 255, 0.34);
 }
 
 .story-item {
@@ -109,7 +116,8 @@
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
   animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }
 
@@ -167,6 +175,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.post-card:hover .post-image img {
+  transform: scale(1.015);
 }
 
 .post-actions {
@@ -195,6 +208,10 @@
 .action-btn:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
+}
+
+.action-btn.liked {
+  background: rgba(255, 92, 132, 0.08);
 }
 
 .action-btn.liked {
@@ -500,12 +517,13 @@ html.light .toast {
 .sidebar-right {
   display: none;
   border-left: 1px solid var(--border-primary);
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.5rem;
   position: sticky;
   top: 0;
   height: 100vh;
   overflow-y: auto;
   scrollbar-width: none;
+  background: rgba(10, 13, 26, 0.18);
 }
 
 .sidebar-right::-webkit-scrollbar {

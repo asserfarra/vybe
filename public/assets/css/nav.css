@@ -38,6 +38,8 @@ html.light{
 }
 
 html.light #vd-dock{
+  background:linear-gradient(145deg, rgba(255,255,255,0.72), rgba(235,232,255,0.62));
+  border-color:rgba(255,255,255,0.8);
   box-shadow: 0 24px 64px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.6);
 }
 
@@ -47,11 +49,11 @@ html.light #vd-dock{
   /* exact van prototype: */
   padding:14px;
   border-radius:34px;
-  background:var(--vd-dock-bg);
+  background:linear-gradient(145deg, rgba(38, 42, 72, 0.78), rgba(17, 20, 38, 0.68));
   backdrop-filter:blur(30px) saturate(180%);
   -webkit-backdrop-filter:blur(30px) saturate(180%);
-  border:1px solid var(--vd-dock-border);
-  box-shadow:0 24px 64px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.05);
+  border:1px solid rgba(190, 194, 255, 0.18);
+  box-shadow:0 24px 64px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.12);
   z-index:9999;
 }
 
